@@ -1,5 +1,7 @@
-// DOM-only static gallery and live desk viewer controller for Animated Shader Lab.
+// Gallery for Animated Shader Lab: each built piece runs live in its card (live-pieces.js), with
+// its still picture as the fallback, plus the live desk activity strip.
 import { watchActivity } from './activity.js';
+import { startLivePieces } from './live-pieces.js';
 
 const statusEl = document.getElementById('live-status');
 const liveListEl = document.getElementById('live-constructions');
@@ -47,18 +49,16 @@ function renderCatalog(catalog) {
     summaryEl.textContent = `${pieces.length} of ${total} slots built · ${exts} glTF extensions active`;
   }
   galleryEl.replaceChildren();
+  const liveCards = [];
   for (const piece of pieces) {
+    if (typeof piece?.id !== 'string' || !/^a\d{3}$/.test(piece.id)) continue;
     const card = document.createElement('article');
     card.className = 'card';
 
     const thumbPath = piece.thumbnail?.path || `./shots/parts/${piece.id}.jpg`;
     const usdzPath = piece.files?.usdz?.path || null;
-    const thumbWrap = document.createElement(usdzPath ? 'a' : 'div');
+    const thumbWrap = document.createElement('div');
     thumbWrap.className = 'thumb-wrap';
-    if (usdzPath) {
-      thumbWrap.setAttribute('rel', 'ar');
-      thumbWrap.setAttribute('href', usdzPath);
-    }
 
     const img = document.createElement('img');
     img.src = thumbPath;
@@ -67,12 +67,15 @@ function renderCatalog(catalog) {
     thumbWrap.appendChild(img);
 
     if (usdzPath) {
-      const pill = document.createElement('span');
+      const pill = document.createElement('a');
       pill.className = 'ar-pill';
+      pill.setAttribute('rel', 'ar');
+      pill.href = usdzPath;
       pill.textContent = 'AR USDZ';
       thumbWrap.appendChild(pill);
     }
     card.appendChild(thumbWrap);
+    liveCards.push({ piece, wrap: thumbWrap, title: `${piece.id.toUpperCase()} · ${piece.title}` });
 
     const body = document.createElement('div');
     body.className = 'card-body';
@@ -125,6 +128,7 @@ function renderCatalog(catalog) {
     card.appendChild(body);
     galleryEl.appendChild(card);
   }
+  startLivePieces(liveCards);
 }
 
 async function loadCatalog() {

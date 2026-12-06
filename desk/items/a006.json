@@ -1,0 +1,28 @@
+{
+  "item_id": "a006",
+  "title": "Skeletal Automaton Crane",
+  "points": 3,
+  "slot_path": "parts/a006",
+  "detail": {
+    "summary": "Author a rigged 4-bone articulated crane on a grounded steel turntable with turret camera and worklamp light for slot a006.",
+    "effort": "light",
+    "tier": "starter",
+    "measures": [
+      "200 to 14,000 tris",
+      "animations + skins + cameras + lights",
+      "PBR procedural maps",
+      "preset studio_dramatic"
+    ]
+  },
+  "spec": {
+    "tier": "starter",
+    "limits": {
+      "min_triangles": 200,
+      "max_triangles": 14000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 8388608
+    },
+    "lookdev_preset": "studio_dramatic"
+  }
+}

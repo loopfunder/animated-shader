@@ -1,0 +1,62 @@
+{
+  "schema": "loopfunder-remix-project-v1",
+  "kind": "gltf-bundle",
+  "slug": "animated-shader",
+  "title": "Animated Shader Lab",
+  "site_base": "https://loopfunder.github.io/animated-shader/",
+  "repo_url": "https://github.com/loopfunder/animated-shader",
+  "catalog": "parts",
+  "id_pattern": "^(?:a\\d{3})$",
+  "id_first": "a001",
+  "id_last": "a020",
+  "companion_files": [
+    "build.py"
+  ],
+  "words": {
+    "item_one": "animated slot",
+    "built_one": "piece",
+    "built_many": "pieces",
+    "whole_name": "animated 3D kit"
+  },
+  "licence": {
+    "assets": "CC0-1.0",
+    "allowed": [
+      "CC0-1.0"
+    ],
+    "code": "Apache-2.0",
+    "credit": "optional",
+    "summary": "Every piece is CC0-1.0 public domain: use, change and sell it with no conditions. Credit is optional; a suggested line is given.",
+    "credit_line": "3D pieces from Animated Shader Lab (Loopfunder) by their credited makers, CC0-1.0.",
+    "credits_intro": [
+      "Every piece below is dedicated to the public domain under CC0-1.0.",
+      "You may use, change and sell it with no conditions. Credit is optional; a suggested line:"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-ASSETS"
+    ]
+  },
+  "grounded": true,
+  "real_scale": true,
+  "allowed_extensions": [
+    "EXT_texture_webp",
+    "KHR_animation_pointer",
+    "KHR_draco_mesh_compression",
+    "KHR_lights_punctual",
+    "KHR_materials_anisotropy",
+    "KHR_materials_clearcoat",
+    "KHR_materials_diffuse_transmission",
+    "KHR_materials_emissive_strength",
+    "KHR_materials_ior",
+    "KHR_materials_iridescence",
+    "KHR_materials_pbrSpecularGlossiness",
+    "KHR_materials_sheen",
+    "KHR_materials_specular",
+    "KHR_materials_transmission",
+    "KHR_materials_unlit",
+    "KHR_materials_volume",
+    "KHR_mesh_quantization",
+    "KHR_texture_basisu",
+    "KHR_texture_transform"
+  ]
+}

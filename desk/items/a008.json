@@ -1,0 +1,28 @@
+{
+  "item_id": "a008",
+  "title": "Hydro-Kinetic Lens Orrery",
+  "points": 3,
+  "slot_path": "parts/a008",
+  "detail": {
+    "summary": "Author a full-capability kinetic orrery exercising animations, skins, cameras, punctual lights, transmission, sheen, and volume for slot a008.",
+    "effort": "light",
+    "tier": "starter",
+    "measures": [
+      "200 to 14,000 tris",
+      "animations + skins + cameras + lights",
+      "transmission + sheen + volume",
+      "preset studio_dramatic"
+    ]
+  },
+  "spec": {
+    "tier": "starter",
+    "limits": {
+      "min_triangles": 200,
+      "max_triangles": 14000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 8388608
+    },
+    "lookdev_preset": "studio_dramatic"
+  }
+}

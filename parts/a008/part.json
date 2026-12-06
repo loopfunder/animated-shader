@@ -1,0 +1,10 @@
+{
+  "slot": "a008",
+  "title": "Hydro-Kinetic Lens Orrery",
+  "note": "Grounded astrolabe base with indigo velvet sheen collar, 3-bone articulated brass arm, volumetric sapphire glass lens orb, emissive core, camera, and punctual light.",
+  "licence": "CC0-1.0",
+  "handle": "~shader-lab",
+  "attested_original": true,
+  "tool": "Blender",
+  "tool_version": "5.3.0"
+}

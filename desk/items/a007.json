@@ -1,0 +1,28 @@
+{
+  "item_id": "a007",
+  "title": "Velvet Cushion Reliquary",
+  "points": 3,
+  "slot_path": "parts/a007",
+  "detail": {
+    "summary": "Author an animated reliquary halo with tufted velvet sheen cushion and faceted volumetric ruby glass gem for slot a007.",
+    "effort": "light",
+    "tier": "starter",
+    "measures": [
+      "200 to 14,000 tris",
+      "animations",
+      "sheen + transmission + volume",
+      "preset studio_dramatic"
+    ]
+  },
+  "spec": {
+    "tier": "starter",
+    "limits": {
+      "min_triangles": 200,
+      "max_triangles": 14000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 8388608
+    },
+    "lookdev_preset": "studio_dramatic"
+  }
+}

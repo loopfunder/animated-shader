@@ -1,0 +1,27 @@
+{
+  "item_id": "a015",
+  "title": "Animated Shader Lab Piece A015",
+  "points": 6,
+  "slot_path": "parts/a015",
+  "detail": {
+    "summary": "Author an animated, rigged, lit, or advanced PBR shader 3D asset for slot a015 and pass the 4-view Cycles Gauntlet.",
+    "effort": "standard",
+    "tier": "standard",
+    "measures": [
+      "5,000 to 40,000 tris",
+      "animations, skins, cameras, lights, or shader extensions",
+      "preset studio_dramatic"
+    ]
+  },
+  "spec": {
+    "tier": "standard",
+    "limits": {
+      "min_triangles": 5000,
+      "max_triangles": 40000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 8388608
+    },
+    "lookdev_preset": "studio_dramatic"
+  }
+}

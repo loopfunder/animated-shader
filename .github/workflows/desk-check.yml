@@ -1,0 +1,139 @@
+name: desk-check
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - edited
+
+permissions: {}
+
+jobs:
+  desk-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout base (trusted tools and specs)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Checkout PR head (sparse parts/ only, untrusted)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          sparse-checkout: |
+            parts
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+
+      - name: Derive single submitted slot directory
+        id: slot
+        shell: bash
+        run: |
+          set -euo pipefail
+          SLOT="$(python3 - <<'PY'
+          import hashlib, os, re, sys
+          from pathlib import Path
+
+          base_parts = Path("base/parts")
+          pr_parts = Path("pr/parts")
+          slot_re = re.compile(r"^a[0-9]{3}$")
+
+          if not pr_parts.exists() or pr_parts.is_symlink() or not pr_parts.is_dir():
+              sys.exit("pr/parts is missing or not a regular directory")
+
+          def snapshot(root: Path) -> dict:
+              out = {}
+              if not root.exists():
+                  return out
+              for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+                  dp = Path(dirpath)
+                  rel_dir = dp.relative_to(root)
+                  for name in sorted(dirnames):
+                      p = dp / name
+                      rel = (rel_dir / name).as_posix()
+                      if os.path.islink(p):
+                          out[rel] = ("symlink", os.readlink(p))
+                      else:
+                          out[rel] = ("dir", None)
+                  for name in sorted(filenames):
+                      p = dp / name
+                      rel = (rel_dir / name).as_posix()
+                      if os.path.islink(p):
+                          out[rel] = ("symlink", os.readlink(p))
+                      else:
+                          out[rel] = ("file", hashlib.sha256(p.read_bytes()).hexdigest())
+              return out
+
+          base_snap = snapshot(base_parts)
+          pr_snap = snapshot(pr_parts)
+          changed = sorted(k for k in set(base_snap) | set(pr_snap) if base_snap.get(k) != pr_snap.get(k))
+
+          if not changed:
+              sys.exit("No changes detected under parts/")
+
+          slots = set()
+          for rel in changed:
+              parts = rel.split("/")
+              if len(parts) < 2 or not slot_re.match(parts[0]):
+                  sys.exit(f"Disallowed change under parts/: {rel}")
+              slots.add(parts[0])
+
+          if len(slots) != 1:
+              sys.exit(f"Expected exactly 1 changed slot directory, found: {sorted(slots)}")
+
+          slot = next(iter(slots))
+          if not slot_re.match(slot):
+              sys.exit(f"Invalid slot id: {slot}")
+
+          slot_dir = pr_parts / slot
+          if not slot_dir.exists() or slot_dir.is_symlink() or not slot_dir.is_dir():
+              sys.exit(f"Submission directory pr/parts/{slot} is missing or not a real directory")
+
+          print(slot)
+          PY
+          )"
+          if [[ ! "${SLOT}" =~ ^a[0-9]{3}$ ]]; then
+            echo "Derived slot '${SLOT}' failed strict ^a[0-9]{3}$ check" >&2
+            exit 1
+          fi
+          echo "slot=${SLOT}" >> "${GITHUB_OUTPUT}"
+
+      - name: Build Tier 1 sandbox image from trusted base Dockerfile
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build -f base/tools/desk-check/Dockerfile -t animated-shader-desk-check:base base/tools/desk-check
+
+      - name: Run Tier 1 deterministic sandbox gate (no build.py execution, no Blender)
+        shell: bash
+        env:
+          SLOT: ${{ steps.slot.outputs.slot }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${SLOT}" =~ ^a[0-9]{3}$ ]]; then
+            echo "Invalid slot '${SLOT}'" >&2
+            exit 1
+          fi
+          timeout 20 docker run --rm \
+            --network=none \
+            --read-only \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            --user 65532:65532 \
+            --memory=512m \
+            --cpus=2 \
+            --pids-limit=64 \
+            --tmpfs /tmp:size=64m \
+            -v "${GITHUB_WORKSPACE}/base:/work/base:ro" \
+            -v "${GITHUB_WORKSPACE}/pr/parts/${SLOT}:/work/submission/${SLOT}:ro" \
+            -e "DESK_SUBMISSION_DIR=/work/submission/${SLOT}" \
+            animated-shader-desk-check:base \
+            node /work/base/tools/desk-check/sandbox-entry.mjs "/work/submission/${SLOT}"

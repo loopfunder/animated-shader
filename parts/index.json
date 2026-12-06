@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "project": "animated-shader",
+  "generated_by": "tools/registry/build-parts-index.mjs",
+  "counts": {
+    "total": 20,
+    "built": 8,
+    "open": 12
+  },
+  "credits": [
+    {
+      "id": "a001",
+      "title": "Kinetic Prism Beacon",
+      "maker": "~shader-lab"
+    },
+    {
+      "id": "a002",
+      "title": "Articulated Velvet Pendulum",
+      "maker": "~shader-lab"
+    },
+    {
+      "id": "a003",
+      "title": "Subsurface Amber Lantern",
+      "maker": "~shader-lab"
+    },
+    {
+      "id": "a004",
+      "title": "Rigged Botanical Bloom",
+      "maker": "~shader-lab"
+    },
+    {
+      "id": "a005",
+      "title": "Optical Gimbal Telescope",
+      "maker": "~shader-lab"
+    },
+    {
+      "id": "a006",
+      "title": "Skeletal Automaton Crane",
+      "maker": "~shader-lab"
+    },
+    {
+      "id": "a007",
+      "title": "Velvet Cushion Reliquary",
+      "maker": "~shader-lab"
+    },
+    {
+      "id": "a008",
+      "title": "Hydro-Kinetic Lens Orrery",
+      "maker": "~shader-lab"
+    }
+  ],
+  "items": [
+    {
+      "id": "a001",
+      "item_id": "a001",
+      "title": "Kinetic Prism Beacon",
+      "category": "starter",
+      "built": true,
+      "builder": "~shader-lab",
+      "part": {
+        "slot": "a001",
+        "title": "Kinetic Prism Beacon",
+        "note": "Grounded brushed-bronze yoke frame holding a rotating volumetric emerald-crystal prism with internal emissive filament, punctual light, and embedded camera.",
+        "licence": "CC0-1.0",
+        "handle": "~shader-lab",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
+    },
+    {
+      "id": "a002",
+      "item_id": "a002",
+      "title": "Articulated Velvet Pendulum",
+      "category": "starter",
+      "built": true,
+      "builder": "~shader-lab",
+      "part": {
+        "slot": "a002",
+        "title": "Articulated Velvet Pendulum",
+        "note": "Clearcoated walnut pedestal and brass clockwork arch supporting a 3-bone rigged crimson velvet banner with sheen shader and keyframed swing deformation.",
+        "licence": "CC0-1.0",
+        "handle": "~shader-lab",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
+    },
+    {
+      "id": "a003",
+      "item_id": "a003",
+      "title": "Subsurface Amber Lantern",
+      "category": "starter",
+      "built": true,
+      "builder": "~shader-lab",
+      "part": {
+        "slot": "a003",
+        "title": "Subsurface Amber Lantern",
+        "note": "Grounded cast-iron cage lantern with rotating brass shutter collar, thick-walled volumetric amber glass diffuser, and warm internal punctual light.",
+        "licence": "CC0-1.0",
+        "handle": "~shader-lab",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
+    },
+    {
+      "id": "a004",
+      "item_id": "a004",
+      "title": "Rigged Botanical Bloom",
+      "category": "starter",
+      "built": true,
+      "builder": "~shader-lab",
+      "part": {
+        "slot": "a004",
+        "title": "Rigged Botanical Bloom",
+        "note": "Grounded terracotta planter holding a 9-bone skeletal flower with velvet sheen petals and a volumetric glass dew-drop core opening across keyframes.",
+        "licence": "CC0-1.0",
+        "handle": "~shader-lab",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
+    },
+    {
+      "id": "a005",
+      "item_id": "a005",
+      "title": "Optical Gimbal Telescope",
+      "category": "starter",
+      "built": true,
+      "builder": "~shader-lab",
+      "part": {
+        "slot": "a005",
+        "title": "Optical Gimbal Telescope",
+        "note": "Grounded tripod pier and animated azimuth-pitch brass gimbal telescope fitted with a transmissive crown-glass objective lens, eyepiece camera, and spot light.",
+        "licence": "CC0-1.0",
+        "handle": "~shader-lab",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
+    },
+    {
+      "id": "a006",
+      "item_id": "a006",
+      "title": "Skeletal Automaton Crane",
+      "category": "starter",
+      "built": true,
+      "builder": "~shader-lab",
+      "part": {
+        "slot": "a006",
+        "title": "Skeletal Automaton Crane",
+        "note": "Grounded steel turntable with 4-bone articulated hazard-coated crane arm, emissive worklamp bulb, spotlight, and camera.",
+        "licence": "CC0-1.0",
+        "handle": "~shader-lab",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
+    },
+    {
+      "id": "a007",
+      "item_id": "a007",
+      "title": "Velvet Cushion Reliquary",
+      "category": "starter",
+      "built": true,
+      "builder": "~shader-lab",
+      "part": {
+        "slot": "a007",
+        "title": "Velvet Cushion Reliquary",
+        "note": "Walnut plinth with tufted crimson velvet sheen cushion, brass claw cradle holding a volumetric ruby gem, rotating brass halo, camera, and punctual light.",
+        "licence": "CC0-1.0",
+        "handle": "~shader-lab",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
+    },
+    {
+      "id": "a008",
+      "item_id": "a008",
+      "title": "Hydro-Kinetic Lens Orrery",
+      "category": "starter",
+      "built": true,
+      "builder": "~shader-lab",
+      "part": {
+        "slot": "a008",
+        "title": "Hydro-Kinetic Lens Orrery",
+        "note": "Grounded astrolabe base with indigo velvet sheen collar, 3-bone articulated brass arm, volumetric sapphire glass lens orb, emissive core, camera, and punctual light.",
+        "licence": "CC0-1.0",
+        "handle": "~shader-lab",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
+    },
+    {
+      "id": "a009",
+      "item_id": "a009",
+      "title": "Animated Shader Lab Piece A009",
+      "category": "standard",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a010",
+      "item_id": "a010",
+      "title": "Animated Shader Lab Piece A010",
+      "category": "standard",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a011",
+      "item_id": "a011",
+      "title": "Animated Shader Lab Piece A011",
+      "category": "standard",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a012",
+      "item_id": "a012",
+      "title": "Animated Shader Lab Piece A012",
+      "category": "standard",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a013",
+      "item_id": "a013",
+      "title": "Animated Shader Lab Piece A013",
+      "category": "standard",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a014",
+      "item_id": "a014",
+      "title": "Animated Shader Lab Piece A014",
+      "category": "standard",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a015",
+      "item_id": "a015",
+      "title": "Animated Shader Lab Piece A015",
+      "category": "standard",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a016",
+      "item_id": "a016",
+      "title": "Animated Shader Lab Piece A016",
+      "category": "standard",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a017",
+      "item_id": "a017",
+      "title": "Animated Shader Lab Piece A017",
+      "category": "showcase",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a018",
+      "item_id": "a018",
+      "title": "Animated Shader Lab Piece A018",
+      "category": "showcase",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a019",
+      "item_id": "a019",
+      "title": "Animated Shader Lab Piece A019",
+      "category": "showcase",
+      "built": false,
+      "builder": null,
+      "part": null
+    },
+    {
+      "id": "a020",
+      "item_id": "a020",
+      "title": "Animated Shader Lab Piece A020",
+      "category": "showcase",
+      "built": false,
+      "builder": null,
+      "part": null
+    }
+  ]
+}

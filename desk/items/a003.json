@@ -1,0 +1,28 @@
+{
+  "item_id": "a003",
+  "title": "Subsurface Amber Lantern",
+  "points": 3,
+  "slot_path": "parts/a003",
+  "detail": {
+    "summary": "Author an animated amber lantern with volumetric transmission, subsurface scatter, and warm punctual light for slot a003.",
+    "effort": "light",
+    "tier": "starter",
+    "measures": [
+      "200 to 14,000 tris",
+      "animations + lights",
+      "transmission + volume + subsurface",
+      "preset studio_dramatic"
+    ]
+  },
+  "spec": {
+    "tier": "starter",
+    "limits": {
+      "min_triangles": 200,
+      "max_triangles": 14000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 8388608
+    },
+    "lookdev_preset": "studio_dramatic"
+  }
+}

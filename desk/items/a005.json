@@ -1,0 +1,28 @@
+{
+  "item_id": "a005",
+  "title": "Optical Gimbal Telescope",
+  "points": 3,
+  "slot_path": "parts/a005",
+  "detail": {
+    "summary": "Author an animated brass gimbal telescope with ground glass objective lens, eyepiece camera, and spot light for slot a005.",
+    "effort": "light",
+    "tier": "starter",
+    "measures": [
+      "200 to 14,000 tris",
+      "animations + cameras + lights",
+      "transmission + ior shader",
+      "preset studio_dramatic"
+    ]
+  },
+  "spec": {
+    "tier": "starter",
+    "limits": {
+      "min_triangles": 200,
+      "max_triangles": 14000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 8388608
+    },
+    "lookdev_preset": "studio_dramatic"
+  }
+}

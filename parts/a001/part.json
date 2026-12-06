@@ -1,0 +1,10 @@
+{
+  "slot": "a001",
+  "title": "Kinetic Prism Beacon",
+  "note": "Grounded brushed-bronze yoke frame holding a rotating volumetric emerald-crystal prism with internal emissive filament, punctual light, and embedded camera.",
+  "licence": "CC0-1.0",
+  "handle": "~shader-lab",
+  "attested_original": true,
+  "tool": "Blender",
+  "tool_version": "5.3.0"
+}

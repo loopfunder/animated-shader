@@ -1,0 +1,10 @@
+{
+  "slot": "a003",
+  "title": "Subsurface Amber Lantern",
+  "note": "Grounded cast-iron cage lantern with rotating brass shutter collar, thick-walled volumetric amber glass diffuser, and warm internal punctual light.",
+  "licence": "CC0-1.0",
+  "handle": "~shader-lab",
+  "attested_original": true,
+  "tool": "Blender",
+  "tool_version": "5.3.0"
+}

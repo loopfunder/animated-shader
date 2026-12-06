@@ -1,0 +1,109 @@
+# Managed by the shared desk kit (strict bundle publish allowlist for animated-shader).
+name: main
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the catalogue index
+        run: node tools/registry/build-parts-index.mjs
+
+      - name: Assemble the static site
+        if: ${{ !github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site/parts
+          cp -R index.html src use.txt _site/
+          if [ -f parts/index.json ]; then cp parts/index.json _site/parts/index.json; fi
+          for dir in parts/a*; do
+            if [ -d "$dir" ]; then
+              id="$(basename "$dir")"
+              mkdir -p "_site/parts/$id"
+              cp "$dir/part.gltf" "$dir/part.json" "_site/parts/$id/"
+              if [ -f "$dir/build.py" ]; then cp "$dir/build.py" "_site/parts/$id/"; fi
+            fi
+          done
+          for extra in vendor shots thumbs release LICENSE LICENSE-ASSETS; do
+            if [ -e "$extra" ]; then cp -R "$extra" _site/; fi
+          done
+
+      - name: Cache Blender for USDZ export
+        if: ${{ !github.event.repository.private }}
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-5.3.0-linux-x64
+          key: blender-linux-x64-5.3.0-dacb8264197a
+
+      - name: Build the GLB, USDZ and remix catalogue
+        if: ${{ !github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          node tools/remix/fetch-desk-credits.mjs --out _site/credits.json || cp desk/credits.json _site/credits.json
+          node tools/remix/build-formats.mjs --out _site
+          BLENDER_DIR="/tmp/blender-5.3.0-linux-x64"
+          BLENDER_BIN="$BLENDER_DIR/blender"
+          BLENDER_URL="https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
+          BLENDER_SHA="dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05"
+          SERVED="gltf,glb"
+          if [ ! -x "$BLENDER_BIN" ]; then
+            if curl -fsSL --retry 2 --max-time 180 "$BLENDER_URL" -o /tmp/blender.tar.xz \
+              && echo "$BLENDER_SHA  /tmp/blender.tar.xz" | sha256sum -c - \
+              && tar -xf /tmp/blender.tar.xz -C /tmp; then
+              rm -f /tmp/blender.tar.xz
+            else
+              rm -rf /tmp/blender.tar.xz "$BLENDER_DIR"
+            fi
+          fi
+          if [ -x "$BLENDER_BIN" ] && node tools/remix/build-formats.mjs --out _site --usdz --blender "$BLENDER_BIN"; then
+            SERVED="gltf,glb,usdz"
+          else
+            echo "::warning::USDZ build skipped; serving gltf,glb only"
+            find _site -name '*.usdz' -delete 2>/dev/null || true
+            SERVED="gltf,glb"
+          fi
+          node tools/remix/build-catalog.mjs --site _site --credits _site/credits.json --out _site/catalog.json --served "$SERVED"
+
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !github.event.repository.private }}
+        with:
+          path: _site
+
+  deploy:
+    if: ${{ !github.event.repository.private }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,55 @@
+{
+  "items": {
+    "a001": {
+      "maker": "~shader-lab",
+      "makers": [
+        "~shader-lab"
+      ]
+    },
+    "a002": {
+      "maker": "~shader-lab",
+      "makers": [
+        "~shader-lab"
+      ]
+    },
+    "a003": {
+      "maker": "~shader-lab",
+      "makers": [
+        "~shader-lab"
+      ]
+    },
+    "a004": {
+      "maker": "~shader-lab",
+      "makers": [
+        "~shader-lab"
+      ]
+    },
+    "a005": {
+      "maker": "~shader-lab",
+      "makers": [
+        "~shader-lab"
+      ]
+    },
+    "a006": {
+      "maker": "~shader-lab",
+      "makers": [
+        "~shader-lab"
+      ]
+    },
+    "a007": {
+      "maker": "~shader-lab",
+      "makers": [
+        "~shader-lab"
+      ]
+    },
+    "a008": {
+      "maker": "~shader-lab",
+      "makers": [
+        "~shader-lab"
+      ]
+    }
+  },
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "animated-shader",
+  "source": "https://loopfunder.com/api/desk?action=board&project=animated-shader"
+}

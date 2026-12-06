@@ -1,0 +1,28 @@
+{
+  "item_id": "a004",
+  "title": "Rigged Botanical Bloom",
+  "points": 3,
+  "slot_path": "parts/a004",
+  "detail": {
+    "summary": "Author a skeletal rigged flower with velvet sheen petals and a transmissive dew-drop core in a grounded pot for slot a004.",
+    "effort": "light",
+    "tier": "starter",
+    "measures": [
+      "200 to 14,000 tris",
+      "animations + skins",
+      "sheen + transmission + volume",
+      "preset studio_dramatic"
+    ]
+  },
+  "spec": {
+    "tier": "starter",
+    "limits": {
+      "min_triangles": 200,
+      "max_triangles": 14000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 8388608
+    },
+    "lookdev_preset": "studio_dramatic"
+  }
+}

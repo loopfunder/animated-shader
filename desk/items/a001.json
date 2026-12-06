@@ -1,0 +1,28 @@
+{
+  "item_id": "a001",
+  "title": "Kinetic Prism Beacon",
+  "points": 3,
+  "slot_path": "parts/a001",
+  "detail": {
+    "summary": "Author an animated glass prism beacon with volumetric transmission, punctual light, and embedded camera for slot a001.",
+    "effort": "light",
+    "tier": "starter",
+    "measures": [
+      "200 to 14,000 tris",
+      "animations + cameras + lights",
+      "transmission + volume shader",
+      "preset studio_dramatic"
+    ]
+  },
+  "spec": {
+    "tier": "starter",
+    "limits": {
+      "min_triangles": 200,
+      "max_triangles": 14000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 8388608
+    },
+    "lookdev_preset": "studio_dramatic"
+  }
+}

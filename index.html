@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Animated Shader Lab</title>
+  <meta name="description" content="Collaborative animated, skeletal, camera, punctual-light, and PBR shader 3D kit built one verified piece at a time on Loopfunder.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0f15;
+      --card: #141923;
+      --border: #252e3f;
+      --text: #edf2f7;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --badge: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    h1 { margin: 0 0 0.4rem; font-size: 2rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 44rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.9rem; }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      background: var(--card);
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    #live-constructions {
+      list-style: none;
+      margin: 0 0 1.5rem;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    #live-constructions li {
+      background: var(--badge);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb-wrap {
+      display: block;
+      aspect-ratio: 4 / 3;
+      background: #080b10;
+      position: relative;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ar-pill {
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      background: rgba(12, 15, 21, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+    .card-title { margin: 0; font-size: 1.05rem; }
+    .card-meta { font-size: 0.8rem; color: var(--muted); }
+    .card-note { margin: 0; font-size: 0.86rem; color: #cbd5e1; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
+    .badge {
+      background: var(--badge);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 4px;
+      padding: 0.12rem 0.42rem;
+      font-size: 0.72rem;
+    }
+    .downloads {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+    .downloads a { color: var(--accent); text-decoration: none; }
+    .downloads a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Animated Shader Lab</h1>
+        <p class="subtitle">CC0-1.0 animated, rigged, camera, punctual-light, and PBR shader 3D kit built one verified piece at a time.</p>
+      </div>
+      <nav class="links">
+        <a href="./catalog.json">catalog.json</a>
+        <a href="./use.txt">use.txt</a>
+        <a href="https://loopfunder.com/help-build/animated-shader">Contribute on Loopfunder</a>
+      </nav>
+    </header>
+    <div class="status-bar">
+      <span id="live-status">Connecting to live desk…</span>
+      <span id="catalog-summary">Loading catalog…</span>
+    </div>
+    <ul id="live-constructions"></ul>
+    <section id="gallery" class="grid" aria-label="Built pieces"></section>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "test": "node --test 'test/*.test.mjs'",
     "rubric": "node tools/gauntlet-rubric.mjs",
     "registry": "node tools/registry/build-parts-index.mjs --local",
     "formats": "node tools/remix/build-formats.mjs --out dist/formats --usdz --verify",

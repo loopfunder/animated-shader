@@ -102,6 +102,8 @@
     }
     .ar-pill {
       position: absolute;
+      z-index: 2;
+      text-decoration: none;
       right: 0.6rem;
       bottom: 0.6rem;
       background: rgba(12, 15, 21, 0.85);
@@ -110,6 +112,45 @@
       font-size: 0.72rem;
       padding: 0.2rem 0.5rem;
       border-radius: 999px;
+    }
+    .live-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #080b10;
+    }
+    .live-canvas[hidden] { display: none; }
+    .live-toggle {
+      position: absolute;
+      left: 0.6rem;
+      bottom: 0.6rem;
+      z-index: 2;
+      background: rgba(12, 15, 21, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .live-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .live-toggle[hidden], .live-note[hidden] { display: none; }
+    .live-note {
+      position: absolute;
+      left: 0.6rem;
+      right: 0.6rem;
+      top: 0.6rem;
+      z-index: 2;
+      margin: 0;
+      background: rgba(12, 15, 21, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.72rem;
+      color: #cbd5e1;
     }
     .card-body {
       padding: 1rem;

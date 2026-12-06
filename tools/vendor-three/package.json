@@ -1,0 +1,16 @@
+{
+  "name": "vendor-three",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds vendor/three.mjs: the scoped Three.js bundle this site serves from its own files.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  },
+  "license": "MIT"
+}

@@ -58,11 +58,9 @@ jobs:
                   rel_dir = dp.relative_to(root)
                   for name in sorted(dirnames):
                       p = dp / name
-                      rel = (rel_dir / name).as_posix()
                       if os.path.islink(p):
+                          rel = (rel_dir / name).as_posix()
                           out[rel] = ("symlink", os.readlink(p))
-                      else:
-                          out[rel] = ("dir", None)
                   for name in sorted(filenames):
                       p = dp / name
                       rel = (rel_dir / name).as_posix()

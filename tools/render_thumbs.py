@@ -9,7 +9,7 @@ if not argv:
     raise SystemExit("Usage: blender -b --factory-startup -noaudio --python tools/render_thumbs.py -- [--all | <part.gltf> <out.jpg>]")
 
 
-def render_one(gltf_path: pathlib.Path, out_path: pathlib.Path) -> None:
+def render_one(gltf_path: pathlib.Path, out_path: pathlib.Path, samples: int = 48) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -55,7 +55,9 @@ def render_one(gltf_path: pathlib.Path, out_path: pathlib.Path) -> None:
     span = max(max(xs) - min(xs), max(ys) - min(ys), maxz - minz, 0.1)
 
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 48
+    scene.cycles.samples = samples
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = 0.025
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 8
     scene.cycles.diffuse_bounces = 3
@@ -122,13 +124,20 @@ def render_one(gltf_path: pathlib.Path, out_path: pathlib.Path) -> None:
     print(f"THUMB_OK: {out_path}")
 
 
-if argv[0] == "--all":
+samples = 48
+args = list(argv)
+if "--samples" in args:
+    idx = args.index("--samples")
+    samples = int(args[idx + 1])
+    del args[idx:idx + 2]
+
+if args and args[0] == "--all":
     root = pathlib.Path(__file__).resolve().parent.parent
     for part_dir in sorted((root / "parts").glob("a*")):
         gltf = part_dir / "part.gltf"
         if gltf.is_file():
-            render_one(gltf, root / "shots" / "parts" / f"{part_dir.name}.jpg")
-elif len(argv) >= 2:
-    render_one(pathlib.Path(argv[0]).resolve(), pathlib.Path(argv[1]).resolve())
+            render_one(gltf, root / "shots" / "parts" / f"{part_dir.name}.jpg", samples=samples)
+elif len(args) >= 2:
+    render_one(pathlib.Path(args[0]).resolve(), pathlib.Path(args[1]).resolve(), samples=samples)
 else:
     raise SystemExit("Invalid arguments")

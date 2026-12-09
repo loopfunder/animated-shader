@@ -84,6 +84,18 @@ jobs:
             find _site -name '*.usdz' -delete 2>/dev/null || true
             SERVED="gltf,glb"
           fi
+          if [ -x "$BLENDER_BIN" ]; then
+            mkdir -p _site/shots/parts
+            for dir in parts/a*; do
+              if [ -f "$dir/part.gltf" ]; then
+                id="$(basename "$dir")"
+                if [ ! -f "_site/shots/parts/$id.jpg" ]; then
+                  "$BLENDER_BIN" -b --factory-startup -noaudio --python-exit-code 1 \
+                    --python tools/render_thumbs.py -- "$dir/part.gltf" "_site/shots/parts/$id.jpg" --samples 32
+                fi
+              fi
+            done
+          fi
           node tools/remix/build-catalog.mjs --site _site --credits _site/credits.json --out _site/catalog.json --served "$SERVED"
 
       - uses: actions/upload-pages-artifact@v3

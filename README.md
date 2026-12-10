@@ -2,7 +2,7 @@
 
 Collaborative animated 3D kit built on Loopfunder (animated-shader, licence `CC0-1.0`).
 
-See `docs/QUALITY-GAUNTLET.md` and run `node tools/gauntlet-render.mjs <slot-path>` before submitting.
+See `docs/QUALITY-GAUNTLET.md`, verify locally with `node tools/desk-check/local.mjs parts/<id>`, and run `node tools/gauntlet-render.mjs parts/<id>` before submitting.
 
 ## Use these pieces
 

@@ -10,7 +10,7 @@
 // - A piece's file is parsed by Three.js's glTF loader as data. Only Three.js's own built-in
 //   material shaders are compiled; nothing from a piece is put into the page as HTML or run as
 //   script, and the loader may not fetch anything outside the piece's own file.
-import { softbox } from './backdrop.js';
+import { lightStage, softbox } from './backdrop.js';
 import * as THREE from '../vendor/three.mjs';
 import {
   LiveSet,
@@ -108,7 +108,7 @@ function frameCamera(root, aspect) {
   const fov = THREE.MathUtils.degToRad(camera.fov);
   const fit = Math.max(1, 1 / Math.max(aspect, 0.01));
   const dist = (radius / Math.sin(fov / 2)) * 1.05 * fit;
-  const dir = new THREE.Vector3(0.55, 0.35, 1).normalize();
+  const dir = new THREE.Vector3(0.53, 0.27, 1).normalize();
   camera.position.copy(center).addScaledVector(dir, dist);
   camera.near = Math.max(dist / 200, 0.001);
   camera.far = dist * 20;
@@ -213,16 +213,30 @@ export function startLivePieces(cards, { onStatus } = {}) {
       const scene = new THREE.Scene();
       scene.environment = environment;
       const hue = (Number(id.slice(1)) * .618) % 1;
-      scene.background = softbox(new THREE.Color().setHSL(hue, .64, .48));
+      const tint=new THREE.Color().setHSL(hue,.72,.59);
+      scene.background = softbox(tint);
+      const bounds=new THREE.Box3().setFromObject(gltf.scene);
+      if (bounds.isEmpty()) throw new Error('empty view');
+      const size=bounds.getSize(new THREE.Vector3());
+      const pivot=bounds.getCenter(new THREE.Vector3());
+      view.pivot=pivot;
+      const radius=Math.max(size.x*.68,size.y*.39,size.z*.68,.001);
+      const stage=lightStage(radius,tint);
+      stage.position.set(pivot.x,bounds.min.y-.001*radius,pivot.z);
+      const bounce=new THREE.DirectionalLight(tint,2.6);
+      bounce.position.set(2,1,-1);
+      const key=new THREE.DirectionalLight(0xfff2d6,1.46);
+      key.position.set(-3,4,2);
       const rim = new THREE.DirectionalLight(0xffe4c5, 1.5);
       rim.position.set(-1, 2, -2);
-      scene.add(gltf.scene, rim);
+      scene.add(gltf.scene, rim,stage,bounce,key);
       scene.add(new THREE.HemisphereLight(0xffffff, 0x30343c, 0.6));
       const mixer = new THREE.AnimationMixer(gltf.scene);
       for (const clip of gltf.animations || []) mixer.clipAction(clip).play();
       view.scene = scene;
       view.mixer = mixer;
       view.camera = frameCamera(gltf.scene, view.aspect || 4 / 3);
+      view.home=view.camera.position.clone();
       currentId = id;
       renderer.compile(scene, view.camera);
       currentId = null;
@@ -251,8 +265,14 @@ export function startLivePieces(cards, { onStatus } = {}) {
     if (Math.abs(aspect - (view.aspect || 0)) > 1e-3) {
       view.aspect = aspect;
       view.camera = frameCamera(view.scene.children[0], aspect);
+      view.home=view.camera.position.clone();
     }
-    view.mixer.update(stepSeconds(view.lastMs, now));
+    const dt=stepSeconds(view.lastMs, now);
+    view.mixer.update(dt);
+    view.orbit+=(view.yaw-view.orbit)*(1-Math.exp(-dt*12));
+    view.camera.position.copy(view.home).sub(view.pivot)
+      .applyAxisAngle(view.up,view.orbit).add(view.pivot);
+    view.camera.lookAt(view.pivot);
     view.lastMs = now;
     const canvas = renderer.domElement;
     if (canvas.width !== size.width || canvas.height !== size.height) renderer.setSize(size.width, size.height, false);
@@ -314,6 +334,29 @@ export function startLivePieces(cards, { onStatus } = {}) {
     wrap.dataset.pieceId = id;
 
     const view = { piece, title, canvas, button, note, ctx: canvas.getContext('2d'), scene: null, mixer: null, camera: null, aspect: 0, lastMs: null, loading: false };
+    Object.assign(view,{yaw:0,orbit:0,up:new THREE.Vector3(0,1,0)});
+    let start=null;
+    canvas.tabIndex=0;
+    canvas.style.touchAction='pan-y';
+    canvas.style.cursor='grab';
+    canvas.title='Drag to rotate · Arrow keys to turn · Home to reset';
+    canvas.setAttribute('aria-label', title+', drag or use Left and Right to rotate while playing');
+    canvas.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary || event.button!==0) return;
+      start={x:event.clientX,yaw:view.yaw};
+      canvas.setPointerCapture(event.pointerId);
+      canvas.style.cursor='grabbing';
+    });
+    canvas.addEventListener('pointermove',event=>{
+      if(start && event.isPrimary) view.yaw=start.yaw+(event.clientX-start.x)*.012;
+    });
+    canvas.addEventListener('lostpointercapture',()=>{start=null; canvas.style.cursor='grab';});
+    canvas.addEventListener('keydown',event=>{
+      if(event.key==='Home') view.yaw=0;
+      else if(event.key==='ArrowLeft'||event.key==='ArrowRight') view.yaw+=event.key==='ArrowLeft'?-.26:.26;
+      else return;
+      event.preventDefault();
+    });
     views.set(id, view);
     set.add(id, initialMode({ webgl: webgl && Boolean(observer) && Boolean(view.ctx), reducedMotion: reduced }));
     button.addEventListener('click', () => {

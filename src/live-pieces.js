@@ -10,6 +10,7 @@
 // - A piece's file is parsed by Three.js's glTF loader as data. Only Three.js's own built-in
 //   material shaders are compiled; nothing from a piece is put into the page as HTML or run as
 //   script, and the loader may not fetch anything outside the piece's own file.
+import { softbox } from './backdrop.js';
 import * as THREE from '../vendor/three.mjs';
 import {
   LiveSet,
@@ -184,6 +185,7 @@ export function startLivePieces(cards, { onStatus } = {}) {
           o.geometry?.dispose?.();
           for (const m of [].concat(o.material || [])) m.dispose?.();
         });
+        view.scene.background?.dispose?.();
         view.scene = null;
       }
     }
@@ -210,7 +212,11 @@ export function startLivePieces(cards, { onStatus } = {}) {
       });
       const scene = new THREE.Scene();
       scene.environment = environment;
-      scene.add(gltf.scene);
+      const hue = (Number(id.slice(1)) * .618) % 1;
+      scene.background = softbox(new THREE.Color().setHSL(hue, .64, .48));
+      const rim = new THREE.DirectionalLight(0xffe4c5, 1.5);
+      rim.position.set(-1, 2, -2);
+      scene.add(gltf.scene, rim);
       scene.add(new THREE.HemisphereLight(0xffffff, 0x30343c, 0.6));
       const mixer = new THREE.AnimationMixer(gltf.scene);
       for (const clip of gltf.animations || []) mixer.clipAction(clip).play();

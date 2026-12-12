@@ -10,6 +10,8 @@ See `docs/QUALITY-GAUNTLET.md`, verify locally with `node tools/desk-check/local
 
 [**How a detail moves**](docs/CRAFT.md) follows the working parts of three kinetic studies.
 
+[**A clockwork stage**](docs/SCENE.md) · 3 models in one scene, with maker credits and original files.
+
 [**A clockwork stage**](shots/cabinet.mp4) is a silent eight-second film of [Bellflower Hummingbird](parts/a011), [Boreal No. 4](parts/a012) and [Bell Sound](parts/a013) by ~loopfunder-team. The film uses the models’ own animation tracks. The six-second hummingbird cycle plays at three-quarter speed so the three mechanisms return to their starting poses together. Display sizes and lighting were adjusted for the stage. All three models and the film use CC0-1.0.
 
 ## Use these pieces

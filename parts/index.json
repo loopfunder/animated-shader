@@ -4,8 +4,8 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 20,
-    "built": 8,
-    "open": 12
+    "built": 13,
+    "open": 7
   },
   "credits": [
     {
@@ -47,6 +47,31 @@
       "id": "a008",
       "title": "Hydro-Kinetic Lens Orrery",
       "maker": "~shader-lab"
+    },
+    {
+      "id": "a009",
+      "title": "Gimballed Bronze Binnacle",
+      "maker": "~studio-vet-gamma-r2"
+    },
+    {
+      "id": "a010",
+      "title": "Brass Tabletop Orrery",
+      "maker": "~kestrel-workshop"
+    },
+    {
+      "id": "a011",
+      "title": "Bellflower Hummingbird",
+      "maker": "~loopfunder-team"
+    },
+    {
+      "id": "a012",
+      "title": "Boreal No. 4",
+      "maker": "~loopfunder-team"
+    },
+    {
+      "id": "a013",
+      "title": "Bell Sound",
+      "maker": "~loopfunder-team"
     }
   ],
   "items": [
@@ -197,47 +222,92 @@
     {
       "id": "a009",
       "item_id": "a009",
-      "title": "Animated Shader Lab Piece A009",
+      "title": "Gimballed Bronze Binnacle",
       "category": "standard",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~studio-vet-gamma-r2",
+      "part": {
+        "slot": "a009",
+        "title": "Gimballed Bronze Binnacle",
+        "note": "Ship's binnacle at real size: weathered limestone plinth, octagonal oiled-walnut pedestal, aged-bronze bowl with cast-iron corrector spheres and a side oil lamp, smoked glass dome on a green felt gasket, and a compass card that rocks in its gimbal on a two-bone skeleton, with a card spot light, flickering lamp light and an embedded camera.",
+        "licence": "CC0-1.0",
+        "handle": "~studio-vet-gamma-r2",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
     },
     {
       "id": "a010",
       "item_id": "a010",
-      "title": "Animated Shader Lab Piece A010",
+      "title": "Brass Tabletop Orrery",
       "category": "standard",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~kestrel-workshop",
+      "part": {
+        "slot": "a010",
+        "title": "Brass Tabletop Orrery",
+        "note": "Real-scale tabletop orrery: octagonal oiled-walnut plinth, engraved brass ecliptic band with zodiac studs, glowing sun lamp and geared arms that carry Mercury, Venus, Earth with its moon, and Mars around a 10 s loop.",
+        "licence": "CC0-1.0",
+        "handle": "~kestrel-workshop",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
     },
     {
       "id": "a011",
       "item_id": "a011",
-      "title": "Animated Shader Lab Piece A011",
+      "title": "Bellflower Hummingbird",
       "category": "standard",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~loopfunder-team",
+      "part": {
+        "slot": "a011",
+        "title": "Bellflower Hummingbird",
+        "note": "A kingfisher-blue enamel automaton dips toward a lit ruby bloom. A turning crank drives a sliding brass stem. Two hinged fans of individually shaped flight feathers beat twelve times in a six-second loop.",
+        "licence": "CC0-1.0",
+        "handle": "~loopfunder-team",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
     },
     {
       "id": "a012",
       "item_id": "a012",
-      "title": "Animated Shader Lab Piece A012",
+      "title": "Boreal No. 4",
       "category": "standard",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~loopfunder-team",
+      "part": {
+        "slot": "a012",
+        "title": "Boreal No. 4",
+        "note": "Four pressed brass paddles turn behind a swept wire guard as the jade enamel head slowly swings on its pedestal. A braided lead, amber pilot lamp and winged hub badge finish the eight-second display loop.",
+        "licence": "CC0-1.0",
+        "handle": "~loopfunder-team",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
     },
     {
       "id": "a013",
       "item_id": "a013",
-      "title": "Animated Shader Lab Piece A013",
+      "title": "Bell Sound",
       "category": "standard",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~loopfunder-team",
+      "part": {
+        "slot": "a013",
+        "title": "Bell Sound",
+        "note": "A gaff cutter heels past a striped lighthouse. Over eight seconds, overlapping lacquer waves rise on staggered cams, the brass optic turns and two gulls circle on a wire mobile above the lantern.",
+        "licence": "CC0-1.0",
+        "handle": "~loopfunder-team",
+        "attested_original": true,
+        "tool": "Blender",
+        "tool_version": "5.3.0"
+      }
     },
     {
       "id": "a014",

@@ -307,12 +307,26 @@
       #live-constructions:empty { margin: 0; }
     }
   </style>
+  <link rel="stylesheet" href="./src/studio/theme.css">
 </head>
 <body>
+  <nav class="lf-nav" aria-label="Loopfunder">
+  <div class="lf-inner">
+    <a class="lf-brand" href="https://loopfunder.com/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="13" fill="#114a3b"/>
+  <g transform="rotate(-29 22 22)" stroke="#f9f7ef" stroke-width="3.5" stroke-linecap="round">
+    <path d="M22 22c-3-5-5-8-9-8a8 8 0 0 0 0 16c4.5 0 6.3-3.7 9-8s5-8 9-8a8 8 0 0 1 0 16c-2.4 0-4.3-1.1-5.8-3.2"/>
+    <circle cx="31" cy="22" r="2.4" stroke="none" fill="#ffd56b"/>
+  </g>
+</svg>Loopfunder</a>
+    <a class="lf-browse" href="https://loopfunder.com/help-build">All projects</a>
+    <a class="lf-board" href="https://loopfunder.com/help-build/animated-shader">Project board <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+</nav>
   <main>
     <header>
       <div>
-        <p class="series">Loopfunder &nbsp; / &nbsp; Kinetic studies</p>
+        <p class="series">Kinetic studies &nbsp; / &nbsp; Blender</p>
         <h1>Animated Shader Lab</h1>
         <p class="subtitle">Watch the wings beat and the tide lift the boat. Pause an automaton below to inspect the moving parts, or download its Blender source.</p>
         <nav class="links" aria-label="Collection">
@@ -326,7 +340,7 @@
           <a href="./shots/cabinet.mp4">Watch the silent film</a>
         </video>
         <figcaption>
-          <strong>A clockwork stage</strong>
+          <a class="lf-credit" href="https://github.com/loopfunder/animated-shader/blob/9090027cd13f2f2f8357094e4184261b62377087/docs/SCENE.md">A clockwork stage <span>Scene credits ↗</span></a>
           <span>8 seconds · Silent · CC0</span>
           <span class="film-note" id="film-note">A blue hummingbird dips toward a flower. A sailboat heels as waves rise beneath it. A brass fan turns from side to side.</span>
         </figcaption>
@@ -337,6 +351,7 @@
       <span id="catalog-summary">Loading catalog…</span>
     </div>
     <ul id="live-constructions"></ul>
+    <h2 class="cabinet-label">The collection</h2>
     <section id="gallery" class="grid" aria-label="Built pieces"></section>
   </main>
   <script type="module" src="./src/app.js"></script>

@@ -66,7 +66,7 @@ export function lightStage(radius, tint) {
   const metal = new THREE.MeshStandardMaterial({ color: 0xb79264, metalness: 0.77, roughness: 0.24 });
   const accent = new THREE.MeshBasicMaterial({ color: tint, toneMapped: false });
   for (const [rt, rb, y, h, mat] of [
-    [0.935, 0.965, -0.028, 0.055, slate],
+    [0.935, 0.965, -0.0275, 0.055, slate],
     [0.965, 0.972, -0.06, 0.012, metal],
     [0.952, 0.95, -0.088, 0.045, accent],
     [1, 1.025, -0.144, 0.068, slate],
@@ -79,6 +79,7 @@ export function lightStage(radius, tint) {
   }
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.862, 0.874, 64), metal);
   ring.rotation.x = -Math.PI / 2;
+  ring.position.y = .0003;
   group.add(ring);
   const studs = new THREE.InstancedMesh(new THREE.BoxGeometry(), accent, 72);
   const marker = new THREE.Object3D();

@@ -1,0 +1,51 @@
+/* Shared navigation and type. Fonts and licenses are served with the project. */
+@font-face{font-family:Studio Fraunces;src:url(./fraunces.woff2) format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Studio Outfit;src:url(./outfit.woff2) format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Studio Plex;src:url(./plex-mono-500.woff2) format("woff2");font-style:normal;font-weight:500;font-display:swap}
+:root {
+  --lf-display:"Studio Fraunces", Georgia, serif;
+  --lf-sans:"Studio Outfit", system-ui, sans-serif;
+  --lf-mono:"Studio Plex", ui-monospace, monospace;
+  --lf-paper:#faf8f2;
+  --lf-ink:#192b26;
+  --lf-pine:#114a3b;
+  --lf-gold:#f4b943;
+  --lf-margin:clamp(18px,4vw,64px);
+}
+nav.lf-nav {position:relative; display:block; margin:0; padding:0; width:100%; background:var(--lf-paper);color:var(--lf-ink);border:0;border-bottom:1px solid #192b2626;font:500 14px/1.2 var(--lf-sans);box-sizing:border-box;flex:none;}
+.lf-nav .lf-inner{display:flex;align-items:center;gap:18px;min-height:64px;width:calc(100% - 2 * var(--lf-margin));max-width:1376px;margin:0 auto;padding:0;}
+.lf-nav a.lf-brand,.lf-nav a.lf-board,.lf-nav a.lf-browse{display:inline-flex;align-items:center;letter-spacing:0;font-family:var(--lf-sans);text-transform:none;color:inherit;text-decoration:none;gap:8px;margin:0;padding:0;min-height:40px;line-height:1.12;position:static;white-space:nowrap;flex:none;border:0;background:transparent;box-shadow:none;}
+.lf-nav a.lf-brand{font-size:21px;font-weight:650;letter-spacing:-.045em;}
+.lf-nav .lf-brand svg {width:31px;height:31px;display:block;flex:none;}
+.lf-nav a.lf-browse{font-size:14px;font-weight:450;gap:0;color:#515b53;}
+.lf-nav a.lf-browse::before{content:"";display:block;height:20px;width:1px;background:#192b2633;transform:rotate(15deg);margin-right:18px;}
+.lf-nav a.lf-board{margin-left:auto;font-size:14px;font-weight:600;color:var(--lf-pine);gap:5px;}
+.lf-nav a.lf-board svg{display:block;width:16px;height:16px;}
+.lf-nav a.lf-brand:hover,.lf-nav a.lf-board:hover,.lf-nav a.lf-browse:hover{text-decoration:underline;text-underline-offset:4px;color:var(--lf-pine);}
+.lf-nav a:focus-visible{outline:3px solid var(--lf-pine);outline-offset:3px;border-radius:4px;}
+@media(max-width:590px){
+  .lf-nav .lf-inner{gap:8px;min-height:54px;}
+  .lf-nav a.lf-browse{display:none;}
+  .lf-nav a.lf-brand{font-size:19px;gap:6px;}
+  .lf-nav .lf-brand svg{width:27px;height:27px;}
+  .lf-nav a.lf-board{font-size:13px;gap:3px;}
+}
+
+
+body,button,input,select{font-family:var(--lf-sans)}
+body{background:linear-gradient(120deg,#172235,#0c1017 73%) no-repeat #0c1017;background-size:100% 780px}
+main{max-width:1376px;width:calc(100% - 2 * var(--lf-margin));padding:clamp(24px,3.4vw,52px) 0 60px}
+header h1{font:470 clamp(48px,5.8vw,88px)/.98 var(--lf-display);letter-spacing:-.055em;color:#fff8eb;margin:0 0 20px}
+header .series{font:500 12px/1.3 var(--lf-mono);letter-spacing:.1em;margin:0 0 20px}
+header .subtitle{font:400 clamp(16px,1.35vw,20px)/1.5 var(--lf-sans);color:#d0d6dd;max-width:44ch;text-wrap:pretty}
+.links a{min-height:44px;display:inline-flex;align-items:center}
+.lf-credit{font:500 15px/1.35 var(--lf-sans);color:#f2cd9e;text-decoration:none}
+.lf-credit span{font-size:12px;margin-left:10px;text-decoration:underline;text-underline-offset:3px}
+.lf-credit:hover{text-decoration:underline;text-underline-offset:3px}
+.cabinet-label{font:500 clamp(28px,2.5vw,38px)/1.15 var(--lf-display);letter-spacing:-.035em;margin:18px 0}
+@media(max-width:700px){
+ header h1{font-size:clamp(38px,11vw,56px);margin-bottom:14px}
+ header .series{font-size:11px;margin-bottom:12px}
+ header .links{column-gap:15px;margin-top:18px;font-size:14px}
+ header figcaption{gap:7px}
+}

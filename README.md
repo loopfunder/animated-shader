@@ -4,6 +4,8 @@ Collaborative animated 3D kit built on Loopfunder (animated-shader, licence `CC0
 
 See `docs/QUALITY-GAUNTLET.md`, verify locally with `node tools/desk-check/local.mjs parts/<id>`, and run `node tools/gauntlet-render.mjs parts/<id>` before submitting.
 
+[**How a detail moves**](docs/CRAFT.md) follows the working parts of three kinetic studies.
+
 ## Use these pieces
 
 Every built piece is CC0-1.0, free to use for anything with no conditions. To build with them:

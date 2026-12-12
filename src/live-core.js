@@ -21,7 +21,7 @@ export function drawingSize(cssWidth, cssHeight, dpr) {
   };
 }
 
-// 'playing': drawn live while in view. 'paused': still picture with a Play button.
+// 'playing': drawn live while in view. 'paused': frozen frame or the initial still picture.
 // 'still': no WebGL, picture only. 'failed': could not run (shader or load error), picture only.
 export function initialMode({ webgl, reducedMotion }) {
   if (!webgl) return 'still';
@@ -47,6 +47,7 @@ export class LiveSet {
   constructor() {
     this.pieces = new Map();
     this.hidden = false;
+    this.soloId = null;
   }
 
   add(id, mode) {
@@ -64,6 +65,10 @@ export class LiveSet {
   setInView(id, inView) {
     const p = this.pieces.get(id);
     if (p) p.inView = Boolean(inView);
+  }
+
+  setSolo(id) {
+    this.soloId = this.has(id) ? id : null;
   }
 
   setHidden(hidden) {
@@ -87,13 +92,12 @@ export class LiveSet {
   }
 
   shouldDraw(id) {
-    const p = this.pieces.get(id);
-    return Boolean(p && !this.hidden && p.inView && p.mode === 'playing');
+    return !this.hidden && this.shouldLoad(id);
   }
 
   shouldLoad(id) {
     const p = this.pieces.get(id);
-    return Boolean(p && p.inView && p.mode === 'playing');
+    return Boolean(p && p.inView && p.mode === 'playing' && (!this.soloId || this.soloId === id));
   }
 
   drawList() {

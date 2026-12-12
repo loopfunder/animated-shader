@@ -47,6 +47,36 @@
       "makers": [
         "~shader-lab"
       ]
+    },
+    "a009": {
+      "maker": "~studio-vet-gamma-r2",
+      "makers": [
+        "~studio-vet-gamma-r2"
+      ]
+    },
+    "a010": {
+      "maker": "~kestrel-workshop",
+      "makers": [
+        "~kestrel-workshop"
+      ]
+    },
+    "a011": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "a012": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "a013": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
     }
   },
   "schema": "loopfunder-desk-credits-v1",

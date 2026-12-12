@@ -8,19 +8,27 @@ and the world bounding box size in Blender axes (Z up), so the .gltf, .glb and
 """
 import json
 import sys
+from pathlib import Path
+from runpy import run_path
 
 import bpy
 from mathutils import Vector
 
 
+# Reproduce the exact selection of simultaneous actions used for export.
+load_gltf = run_path(str(Path(__file__).with_name("export_usdz.py")))["load_gltf"]
+
+
 def load(path):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
     if path.endswith((".gltf", ".glb")):
-        bpy.ops.import_scene.gltf(filepath=path)
+        load_gltf(path)
     elif path.endswith((".usd", ".usda", ".usdc", ".usdz")):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
         bpy.ops.wm.usd_import(filepath=path)
     else:
         raise SystemExit(f"unknown format: {path}")
+    # Evaluate the same instant in each file, including clips starting at zero.
+    bpy.context.scene.frame_set(1)
 
 
 def report(path):

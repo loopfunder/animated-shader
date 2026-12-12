@@ -10,6 +10,7 @@
 // - A piece's file is parsed by Three.js's glTF loader as data. Only Three.js's own built-in
 //   material shaders are compiled; nothing from a piece is put into the page as HTML or run as
 //   script, and the loader may not fetch anything outside the piece's own file.
+import { connectFilm } from './film.js';
 import { lightStage, softbox } from './backdrop.js';
 import { measurePiece, positionCamera } from './showcase.js';
 import * as THREE from '../vendor/three.mjs';
@@ -360,6 +361,7 @@ export function startLivePieces(cards, { onStatus } = {}) {
     set.add(id, initialMode({ webgl: webgl && Boolean(observer) && Boolean(view.ctx), reducedMotion: reduced }));
     hint.hidden = set.mode(id) === 'still';
     button.addEventListener('click', () => {
+      stopFilm();
       set.toggle(id);
       // Preserve the exact frame and camera angle on a manual pause.
       if (set.mode(id) === 'paused') {
@@ -373,14 +375,14 @@ export function startLivePieces(cards, { onStatus } = {}) {
     if (observer) observer.observe(wrap);
   }
 
-  document.addEventListener('visibilitychange', () => {
-    set.setHidden(document.visibilityState === 'hidden');
+  const stopFilm = connectFilm(document, document.getElementById('cabinet-film'), (suspended) => {
+    set.setHidden(suspended);
     schedule();
   });
-  set.setHidden(document.visibilityState === 'hidden');
 
   reducedQuery?.addEventListener?.('change', (e) => {
     if (!e.matches) return;
+    stopFilm();
     // The visitor now asks for reduced motion: stop everything that is playing.
     for (const id of views.keys()) {
       if (set.mode(id) === 'playing') {
@@ -399,6 +401,7 @@ export function startLivePieces(cards, { onStatus } = {}) {
   for (const { wrap } of cards) resize?.observe(wrap);
 
   function inspect(id) {
+    if (id) stopFilm();
     set.setSolo(id);
     for (const [key, view] of views) {
       view.canvas.style.touchAction = key === id ? 'none' : 'pan-y';

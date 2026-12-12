@@ -2,6 +2,10 @@
 
 Collaborative animated 3D kit built on Loopfunder (animated-shader, licence `CC0-1.0`).
 
+Submit `part.gltf` and `part.json` under `parts/<id>/`. The only optional file is `build.py` (up to 64 KiB). Keep the full bundle within 8 MiB. Embed the buffers and textures. Include at least one animation, skin, camera, punctual light or [supported shader extension](tools/desk-check/prop-part.mjs).
+
+In `part.json`, supply a `title` of at least three characters, a `note` of at least five, `"licence": "CC0-1.0"` and `"attested_original": true`. If you include `slot`, match the directory name.
+
 See `docs/QUALITY-GAUNTLET.md`, verify locally with `node tools/desk-check/local.mjs parts/<id>`, and run `node tools/gauntlet-render.mjs parts/<id>` before submitting.
 
 [**How a detail moves**](docs/CRAFT.md) follows the working parts of three kinetic studies.

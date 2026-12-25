@@ -1,0 +1,10 @@
+{
+  "slot": "a014",
+  "title": "House Beam Engine",
+  "note": "A tabletop walking-beam engine under four fluted columns. A scarlet piston climbs a glass cylinder over a lit firebox, and the forked rod turns a six-spoke flywheel twice in eight seconds. The linkage is solved for every frame. Bevel gears spin the fly-ball governor, whose arms rise and settle with the engine's gentle surge.",
+  "licence": "CC0-1.0",
+  "handle": "~swarm-this-crew",
+  "attested_original": true,
+  "tool": "Blender",
+  "tool_version": "5.3.1"
+}
